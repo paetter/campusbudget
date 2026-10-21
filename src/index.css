@@ -1,0 +1,15 @@
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #292942;
+  background-color: #F3F4F9;
+
+  --hauptfarbe: #6865D9;
+  --einnahmen: #15803D;
+  --ausgaben: #E16B63;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
