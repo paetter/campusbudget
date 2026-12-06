@@ -14,6 +14,7 @@ function BuchungsFormular({ onHinzufuegen, buchungZumBearbeiten, onAktualisieren
   const [wirdGespeichert, setWirdGespeichert] = useState(false)
   const [vorherigeBuchung, setVorherigeBuchung] = useState(null)
 
+  // Beim Wechsel der bearbeiteten Buchung übernehmen wir ihre Werte ins Formular.
   if (buchungZumBearbeiten !== vorherigeBuchung) {
     setVorherigeBuchung(buchungZumBearbeiten)
 
@@ -74,6 +75,9 @@ function BuchungsFormular({ onHinzufuegen, buchungZumBearbeiten, onAktualisieren
       let betragCent = ursprungsBetragCent
       let wechselkurs = null
       let kursDatum = null
+
+      // CHF-Beträge werden für die Budgetberechnung in Euro umgerechnet.
+      // Originalbetrag, Wechselkurs und Kursdatum speichern wir zusätzlich.
       if (waehrung === 'CHF') {
         const kursdaten = await holeChfEuroKurs()
         wechselkurs = kursdaten.kurs
@@ -96,18 +100,18 @@ function BuchungsFormular({ onHinzufuegen, buchungZumBearbeiten, onAktualisieren
         kursDatum,
         kursQuelle: waehrung === 'CHF' ? 'EZB' : null,
       })
-      
-  setHinweis(buchungZumBearbeiten
-    ? 'Buchung erfolgreich aktualisiert.'
-    : waehrung === 'CHF'
-      ? `Umrechnung: ${formatiereEuro(betragCent)} · EZB-Kurs vom ${formatKursdatum(kursDatum)}.`
-      : 'Buchung erfolgreich hinzugefügt.')
-  
-    setBeschreibung('')
-    setBetrag('')
-    setTyp('')
-    setWaehrung('EUR')
-    setRhythmus('monatlich')
+
+      setHinweis(buchungZumBearbeiten
+         ? 'Buchung erfolgreich aktualisiert.'
+         : waehrung === 'CHF'
+         ? `Umrechnung: ${formatiereEuro(betragCent)} · EZB-Kurs vom ${formatKursdatum(kursDatum)}.`
+         : 'Buchung erfolgreich hinzugefügt.')
+
+      setBeschreibung('')
+      setBetrag('')
+      setTyp('')
+      setWaehrung('EUR')
+      setRhythmus('monatlich')
 
     } catch {
       setFehler('CHF-Umrechnung nicht möglich. Prüfe deine Internetverbindung und versuche es erneut.')
@@ -117,8 +121,8 @@ function BuchungsFormular({ onHinzufuegen, buchungZumBearbeiten, onAktualisieren
   }
 
   return (
-    <section className="cb-panel cb-panel-formular" aria-labelledby="cb-formular-titel">  
-      <div className="cb-panel-title-mit-icon"> 
+    <section className="cb-panel cb-panel-formular" aria-labelledby="cb-formular-titel">
+      <div className="cb-panel-title-mit-icon">
         <span className="cb-title-icon"><Icon name="plus" size={21}/></span>
         <h2 id="cb-formular-titel">{buchungZumBearbeiten ? 'Buchung bearbeiten' : 'Neue Buchung'}</h2>
       </div>

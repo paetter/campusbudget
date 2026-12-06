@@ -1,7 +1,7 @@
 // Alle Icons sind kleine, direkt im Projekt enthaltene SVG-Zeichnungen.
 // Ein einziges Icon-Bauteil sorgt für eine einheitliche Darstellung.
 const symbole = {
-  schliessen: <path d="M6 6l12 12M18 6 6 18" /> ,
+  schliessen: <path d="M6 6l12 12M18 6 6 18" />,
   haus: <><path d="m3 11 9-8 9 8" /><path d="M5 10v10h5v-6h4v6h5V10" /></>,
   diagramm: <><path d="M4 20V12h4v8M10 20V7h4v13M16 20V4h4v16" /></>,
   einstellungen: <><path d="M9.8 3.4 10.4 2h3.2l.6 1.4 1.8.8 1.4-.5 2.2 2.2-.5 1.4.8 1.8 1.5.6v3.2l-1.5.6-.8 1.8.5 1.4-2.2 2.2-1.4-.5-1.8.8-.6 1.5h-3.2l-.6-1.5-1.8-.8-1.4.5-2.2-2.2.5-1.4-.8-1.8L2 12.9V9.7l1.5-.6.8-1.8-.5-1.4L6 3.7l1.4.5z" /><circle cx="12" cy="11.3" r="3" /></>,

@@ -1,6 +1,5 @@
 import Icon from './Icons.jsx'
 
-// Dieselbe Sidebar wird auf Start- und Budgetseite verwendet.
 function Seitenleiste({ seite, onStartseite, onBudget, onEinstellungen }) {
   return (
     <aside className="cb-sidebar" aria-label="Seitennavigation">

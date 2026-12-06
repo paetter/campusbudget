@@ -15,6 +15,8 @@ export const rhythmusNamen = {
   jaehrlich: 'Jährlich',
 }
 
+// Für den Monatsdurchschnitt rechnen wir alle Zahlungsrhythmen auf einen Monat um.
+// Einmalige Zahlungen zählen für einen Planungsmonat.
 const monateProZahlung = {
   einmalig: 1,
   monatlich: 1,

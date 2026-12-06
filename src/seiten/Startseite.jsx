@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Icon from '../komponenten/Icons.jsx'
 
-// Die Startseite erklärt den Nutzen der App und führt zur eigentlichen Planung.
 function Startseite({ onStarten }) {
   const [anleitungOffen, setAnleitungOffen] = useState(false)
 
@@ -64,7 +63,7 @@ function Startseite({ onStarten }) {
             </div>
             <p><strong>1. Buchungen erfassen</strong><br/>Trage deine geplanten Einnahmen und Ausgaben ein. Wähle Betrag, Währung und Zahlungsrhythmus.</p>
             <p><strong>2. Monatsbudget berechnen</strong><br/>CampusBudget berücksichtigt vierteljährliche und jährliche Zahlungen als monatlichen Durchschnitt. CHF-Beträge werden in Euro umgerechnet.</p>
-            <p><strong>3. Budget überprüfen</strong><br/>Im Dashboard siehst du deine Monatsbilanz, die Verteilung deiner Ausgaben und den Budget-Check mit drei Warnstufen.</p>
+            <p><strong>3. Budget überprüfen</strong><br/>Im Dashboard siehst du deine Monatsbilanz, die Verteilung deiner Ausgaben und den Budget-Check mit verschiedenen Statusmeldungen.</p>
           </section>
         </div>
       )}

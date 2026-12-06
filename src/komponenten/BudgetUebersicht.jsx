@@ -26,6 +26,8 @@ function BudgetUebersicht({ buchungen, einnahmenCent, ausgabenCent, saldoCent })
   const quote = einnahmenCent > 0 ? (ausgabenCent / einnahmenCent) * 100 : null
   const quoteText = quote === null ? '–' : `${quote.toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`
 
+  // Wir gruppieren die monatlichen Ausgaben nach Zahlungsrhythmus.
+  // Die Beträge und Prozentanteile bestimmen die Darstellung im Kreisdiagramm.
   const gruppen = rhythmusGruppen.map((gruppe) => {
     const betragCent = buchungen
       .filter((buchung) => buchung.typ === 'ausgabe' && buchung.rhythmus === gruppe.id)
@@ -42,27 +44,28 @@ function BudgetUebersicht({ buchungen, einnahmenCent, ausgabenCent, saldoCent })
   })
   const ringFarbe = gruppen.length ? `conic-gradient(${ringTeile.join(', ')})` : '#2b3038'
 
-let status = 'neutral'
-let statusTitel = 'Deine Planung beginnt.'
-let statusText = 'Füge Einnahmen und Ausgaben hinzu, um deinen Budget-Check zu sehen.'
 
-if (einnahmenCent === 0 && ausgabenCent > 0) {
-  status = 'warnung'
-  statusTitel = 'Einnahmen fehlen.'
-  statusText = 'Du hast Ausgaben erfasst, aber noch keine Einnahmen.'
-} else if (einnahmenCent > 0 && saldoCent < 0) {
-  status = 'warnung'
-  statusTitel = 'Dein Budget ist überplant.'
-  statusText = `Deine Ausgaben übersteigen deine Einnahmen!.`
-} else if (einnahmenCent > 0 && quote >= 80) {
-  status = 'knapp'
-  statusTitel = 'Dein Budget wird knapp.'
-  statusText = `Behalte deine Ausgaben im Blick.`
-} else if (einnahmenCent > 0) {
-  status = 'positiv'
-  statusTitel = 'Du liegst im Plan.'
-  statusText = `Nach deinen Ausgaben bleiben dir genug übrig.`
-}
+  let status = 'neutral'
+  let statusTitel = 'Deine Planung beginnt.'
+  let statusText = 'Füge Einnahmen und Ausgaben hinzu, um deinen Budget-Check zu sehen.'
+
+  if (einnahmenCent === 0 && ausgabenCent > 0) {
+    status = 'warnung'
+    statusTitel = 'Einnahmen fehlen.'
+    statusText = 'Du hast Ausgaben erfasst, aber noch keine Einnahmen.'
+  } else if (einnahmenCent > 0 && saldoCent < 0) {
+    status = 'warnung'
+    statusTitel = 'Dein Budget ist überplant.'
+    statusText = 'Deine Ausgaben übersteigen deine Einnahmen!'
+  } else if (einnahmenCent > 0 && quote >= 80) {
+    status = 'knapp'
+    statusTitel = 'Dein Budget wird knapp.'
+    statusText = 'Behalte deine Ausgaben im Blick.'
+  } else if (einnahmenCent > 0) {
+    status = 'positiv'
+    statusTitel = 'Du liegst im Plan.'
+    statusText = 'Nach deinen Ausgaben bleiben dir genug übrig.'
+  }
 
   return (
     <>
@@ -88,7 +91,7 @@ if (einnahmenCent === 0 && ausgabenCent > 0) {
         <section className="cb-panel cb-panel-auswertung" aria-labelledby="cb-rhythmus-titel">
           <div className="cb-panel-ueberschrift">
             <h2 id="cb-rhythmus-titel">Deine monatlichen Ausgaben</h2>
-               </div>
+          </div>
           {ausgabenCent > 0 ? (
             <div className="cb-ring-inhalt">
               <div

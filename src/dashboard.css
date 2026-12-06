@@ -1,4 +1,4 @@
-/* Dashboard-Design: 3 gleich breite Kennzahlen, darunter 2×2 identische Panels. */
+/* Dashboard: Kennzahlen, Auswertung, Budget-Check und Buchungsverwaltung. */
 .cb-budgetseite {
   --cb-reihenhoehe: 318px;
 }
@@ -216,7 +216,6 @@
   font-size: 12px;
   color: #c4cbd0;
 }
-/* Die Grafiken benutzen echte Buchungen, kein Chart-Paket. */
 .cb-ring-inhalt {
   display: grid;
   grid-template-columns: minmax(145px,.8fr) minmax(0,1.2fr);

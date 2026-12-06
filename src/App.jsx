@@ -5,10 +5,11 @@ import Seitenleiste from './komponenten/Seitenleiste.jsx'
 import Icon from './komponenten/Icons.jsx'
 import './App.css'
 
-// Derselbe Schlüssel wie bisher: vorhandene Buchungen bleiben gespeichert.
 const speicherSchluessel = 'campusbudget-buchungen-v1'
 
 function App() {
+  // Wir steuern die Navigation über React-State.
+  // So wechseln wir zwischen Startseite und Budget, ohne die Webseite neu zu laden.
   const [zeigeBudget, setZeigeBudget] = useState(false)
   const [zeigeEinstellungen, setZeigeEinstellungen] = useState(false)
   const [buchungen, setBuchungen] = useState(() => {
@@ -39,27 +40,27 @@ function App() {
     setBuchungen((bisher) => bisher.filter((buchung) => buchung.id !== id))
   }
 
-function buchungAktualisieren(id, aktualisierteDaten) {
-  setBuchungen((bisher) => bisher.map((buchung) =>
-    buchung.id === id
-      ? { ...buchung, ...aktualisierteDaten, id: buchung.id }
-      : buchung
-  ))
-}
+  function buchungAktualisieren(id, aktualisierteDaten) {
+    setBuchungen((bisher) => bisher.map((buchung) =>
+      buchung.id === id
+        ? { ...buchung, ...aktualisierteDaten, id: buchung.id }
+        : buchung
+    ))
+  }
 
-function beispieldatenLaden() {
-  if (buchungen.length > 0) return
+  function beispieldatenLaden() {
+    if (buchungen.length > 0) return
 
-  const beispielkurs = 1 / 0.9223
-  const vorlagen = [
-    { typ: 'einnahme', beschreibung: 'Gehalt', betragCent: Math.round(85000 * beispielkurs), rhythmus: 'monatlich', waehrung: 'CHF', ursprungsBetragCent: 85000, wechselkurs: beispielkurs, kursDatum: '2026-12-04', kursQuelle: 'EZB' },
-    { typ: 'einnahme', beschreibung: 'BAföG', betragCent: 42000, rhythmus: 'monatlich', waehrung: 'EUR' },
-    { typ: 'ausgabe', beschreibung: 'Haftpflicht', betragCent: 7200, rhythmus: 'jaehrlich', waehrung: 'EUR' },
-    { typ: 'ausgabe', beschreibung: 'Semesterbeitrag', betragCent: 21000, rhythmus: 'vierteljaehrlich', waehrung: 'EUR' },
-    { typ: 'ausgabe', beschreibung: 'Miete', betragCent: 48500, rhythmus: 'monatlich', waehrung: 'EUR' },
-  ]
-  setBuchungen(vorlagen.map((buchung) => ({ ...buchung, id: crypto.randomUUID() })))
-}
+    const beispielkurs = 1 / 0.9223
+    const vorlagen = [
+      { typ: 'einnahme', beschreibung: 'Gehalt', betragCent: Math.round(85000 * beispielkurs), rhythmus: 'monatlich', waehrung: 'CHF', ursprungsBetragCent: 85000, wechselkurs: beispielkurs, kursDatum: '2026-12-04', kursQuelle: 'EZB' },
+      { typ: 'einnahme', beschreibung: 'BAföG', betragCent: 42000, rhythmus: 'monatlich', waehrung: 'EUR' },
+      { typ: 'ausgabe', beschreibung: 'Haftpflicht', betragCent: 7200, rhythmus: 'jaehrlich', waehrung: 'EUR' },
+      { typ: 'ausgabe', beschreibung: 'Semesterbeitrag', betragCent: 21000, rhythmus: 'vierteljaehrlich', waehrung: 'EUR' },
+      { typ: 'ausgabe', beschreibung: 'Miete', betragCent: 48500, rhythmus: 'monatlich', waehrung: 'EUR' },
+    ]
+    setBuchungen(vorlagen.map((buchung) => ({ ...buchung, id: crypto.randomUUID() })))
+  }
 
   return (
     <div className="cb-layout">

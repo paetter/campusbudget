@@ -32,29 +32,30 @@ function BudgetSeite({ buchungen, onHinzufuegen, onLoeschen, onAktualisieren }) 
         saldoCent={saldoCent}
       />
 
-<div className="cb-zweier-raster cb-unten">
-  <BuchungsFormular
-    key={formularVersion}
-    onHinzufuegen={onHinzufuegen}
-    buchungZumBearbeiten={buchungZumBearbeiten}
-    onAktualisieren={(daten) => {
-      onAktualisieren(buchungZumBearbeiten.id, daten)
-      setBuchungZumBearbeiten(null)
-    }}
-    onAbbrechen={() => setBuchungZumBearbeiten(null)}
-  />
-  <BuchungsListe
-    buchungen={buchungen}
-    onLoeschen={(id) => {
-      onLoeschen(id)
-      if (buchungZumBearbeiten?.id === id) {
-        setBuchungZumBearbeiten(null)
-        setFormularVersion((nummer) => nummer + 1)
-      }
-    }}
-    onBearbeiten={setBuchungZumBearbeiten}
-  />
-</div>
+      <div className="cb-zweier-raster cb-unten">
+        <BuchungsFormular
+          key={formularVersion}
+          onHinzufuegen={onHinzufuegen}
+          buchungZumBearbeiten={buchungZumBearbeiten}
+          onAktualisieren={(daten) => {
+            onAktualisieren(buchungZumBearbeiten.id, daten)
+            setBuchungZumBearbeiten(null)
+          }}
+          onAbbrechen={() => setBuchungZumBearbeiten(null)}
+        />
+        <BuchungsListe
+          buchungen={buchungen}
+          onLoeschen={(id) => {
+            onLoeschen(id)
+            if (buchungZumBearbeiten?.id === id) {
+              setBuchungZumBearbeiten(null)
+              // Durch den neuen key wird das Formular nach dem Löschen zurückgesetzt.
+              setFormularVersion((nummer) => nummer + 1)
+            }
+          }}
+          onBearbeiten={setBuchungZumBearbeiten}
+        />
+      </div>
 
       <p className="cb-seitenhinweis">
         CampusBudget zeigt einen monatlichen Planungsdurchschnitt, keinen echten Kontostand.

@@ -6,13 +6,14 @@ function BuchungsListe({ buchungen, onLoeschen, onBearbeiten }) {
   const [filter, setFilter] = useState('alle')
   const [menueId, setMenueId] = useState(null)
 
-const gefilterte = buchungen.filter((buchung) => {
-  if (filter === 'alle') return true
-  if (filter === 'einnahme' || filter === 'ausgabe') {
-    return buchung.typ === filter
-}
-  return buchung.rhythmus === filter
-})
+  // Der Filter verändert nur die Anzeige, nicht die gespeicherten Buchungen.
+  const gefilterte = buchungen.filter((buchung) => {
+    if (filter === 'alle') return true
+    if (filter === 'einnahme' || filter === 'ausgabe') {
+      return buchung.typ === filter
+    }
+    return buchung.rhythmus === filter
+  })
 
   useEffect(() => {
     function klickAusserhalb(event) {
@@ -69,13 +70,13 @@ const gefilterte = buchungen.filter((buchung) => {
                   <div className="cb-transaktion-haupt">
                     <strong>{buchung.beschreibung}</strong>
                     <span className={`cb-typ-chip ${istEinnahme ? 'cb-chip-plus' : 'cb-chip-minus'}`}>{istEinnahme ? 'Einnahme' : 'Ausgabe'}</span>
-                  </div>                
+                  </div>
                   <p>
                     {rhythmusNamen[buchung.rhythmus] ?? 'Buchung'} · {istChf ? formatiereChf(buchung.ursprungsBetragCent) : formatiereEuro(buchung.betragCent)}
                     {['vierteljaehrlich', 'jaehrlich'].includes(buchung.rhythmus) && ` · ${formatiereEuro(anteilCent)} im Monat`}
-                  </p> 
+                  </p>
                   {istChf && (
-                    <p className="cb-chf-details"> 
+                    <p className="cb-chf-details">
                       1 CHF = {buchung.wechselkurs.toLocaleString('de-DE', { maximumFractionDigits: 6 })} EUR · Kursdatum {buchung.kursQuelle === 'EZB' ? 'EZB' : 'laut Datenquelle'} {formatKursdatum(buchung.kursDatum)}
                     </p>
                   )}
